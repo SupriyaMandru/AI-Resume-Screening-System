@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>AI Resume Screening System</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+
+    min-height:100vh;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    padding:40px;
+
+    background:linear-gradient(135deg,#EEF2FF,#FDF2F8,#ECFEFF);
+
+    background-size:400% 400%;
+
+    animation:bgMove 12s ease infinite;
+
+}
+
+@keyframes bgMove{
+
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+
+}
+
+.container{
+
+width:760px;
+
+background:rgba(255,255,255,.6);
+
+backdrop-filter:blur(20px);
+
+border-radius:30px;
+
+padding:45px;
+
+box-shadow:0 25px 60px rgba(0,0,0,.15);
+
+animation:fadeUp .8s ease;
+
+}
+
+@keyframes fadeUp{
+
+from{
+opacity:0;
+transform:translateY(40px);
+}
+
+to{
+opacity:1;
+transform:translateY(0);
+}
+
+}
+
+.header{
+
+display:flex;
+
+align-items:center;
+
+gap:20px;
+
+margin-bottom:35px;
+
+}
+
+.logo{
+
+font-size:70px;
+
+}
+
+.header h1{
+
+font-size:40px;
+
+color:#4C1D95;
+
+margin-bottom:8px;
+
+}
+
+.subtitle{
+
+font-size:18px;
+
+color:#6B7280;
+
+line-height:1.6;
+
+}
+
+.upload-box{
+
+margin-top:25px;
+
+display:flex;
+
+flex-direction:column;
+
+justify-content:center;
+
+align-items:center;
+
+text-align:center;
+
+padding:45px;
+
+border:3px dashed #8B5CF6;
+
+border-radius:25px;
+
+background:#FCFBFF;
+
+cursor:pointer;
+
+transition:.35s;
+
+}
+
+.upload-box:hover{
+
+background:#F6F2FF;
+
+transform:translateY(-4px);
+
+box-shadow:0 12px 25px rgba(124,58,237,.15);
+
+}
+
+.upload-box img{
+
+width:90px;
+
+margin-bottom:20px;
+
+}
+
+.upload-box h2{
+
+font-size:34px;
+
+color:#1F2937;
+
+margin-bottom:10px;
+
+}
+
+.upload-box p{
+
+color:#6B7280;
+
+font-size:18px;
+
+margin-bottom:15px;
+
+}
+
+#file-name{
+
+font-weight:600;
+
+font-size:18px;
+
+color:#4C1D95;
+
+}
+
+input[type=file]{
+
+display:none;
+
+}
+
+button{
+
+margin-top:30px;
+
+width:100%;
+
+padding:18px;
+
+font-size:20px;
+
+font-weight:600;
+
+border:none;
+
+border-radius:18px;
+
+background:linear-gradient(135deg,#7C3AED,#4F46E5);
+
+color:white;
+
+cursor:pointer;
+
+transition:.3s;
+
+}
+
+button:hover{
+
+transform:translateY(-3px);
+
+box-shadow:0 12px 25px rgba(79,70,229,.35);
+
+}
+
+.features{
+
+display:flex;
+
+justify-content:space-between;
+
+margin-top:40px;
+
+gap:18px;
+
+}
+
+.card{
+
+flex:1;
+
+background:white;
+
+padding:20px;
+
+border-radius:18px;
+
+box-shadow:0 10px 20px rgba(0,0,0,.08);
+
+transition:.3s;
+
+}
+
+.card:hover{
+
+transform:translateY(-6px);
+
+}
+
+.card h3{
+
+color:#5B21B6;
+
+margin-bottom:10px;
+
+}
+
+.card p{
+
+color:#6B7280;
+
+font-size:14px;
+
+line-height:1.5;
+
+}
+
+.footer{
+
+margin-top:35px;
+
+text-align:center;
+
+color:#9CA3AF;
+
+font-size:14px;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="header">
+
+<div class="logo">
+🤖
+</div>
+
+<div>
+
+<h1>AI Resume Screening System</h1>
+
+<p class="subtitle">
+Upload your resume and let AI predict your job role,
+detect your technical skills, and recommend skills to learn.
+</p>
+
+</div>
+
+</div>
+
+<form action="/predict" method="POST" enctype="multipart/form-data">
+
+<div class="upload-box" id="uploadBox">
+
+<img src="https://cdn-icons-png.flaticon.com/512/337/337946.png">
+
+<h2>Drag & Drop Resume</h2>
+
+<p>or click to browse PDF</p>
+
+<span id="file-name">
+No file selected
+</span>
+
+<input
+type="file"
+id="resume"
+name="resume"
+accept=".pdf"
+required>
+
+</div>
+
+<button type="submit">
+
+🚀 Analyze Resume
+
+</button>
+
+</form>
+
+<div class="features">
+
+<div class="card">
+
+<h3>🎯 Prediction</h3>
+
+<p>Predicts the most suitable job role using Machine Learning.</p>
+
+</div>
+
+<div class="card">
+
+<h3>💡 Skills</h3>
+
+<p>Extracts technical skills directly from your resume.</p>
+
+</div>
+
+<div class="card">
+
+<h3>📚 Suggestions</h3>
+
+<p>Recommends missing skills to improve your profile.</p>
+
+</div>
+
+</div>
+
+<div class="footer">
+
+Made with ❤️ using Flask • Scikit-learn • TF-IDF • Logistic Regression
+
+</div>
+
+</div>
+
+<script>
+
+const uploadBox=document.getElementById("uploadBox");
+
+const fileInput=document.getElementById("resume");
+
+const fileName=document.getElementById("file-name");
+
+uploadBox.addEventListener("click",()=>{
+
+fileInput.click();
+
+});
+
+fileInput.addEventListener("change",()=>{
+
+if(fileInput.files.length>0){
+
+fileName.innerHTML="✅ "+fileInput.files[0].name;
+
+fileName.style.color="#16A34A";
+
+}
+
+});
+
+uploadBox.addEventListener("dragover",(e)=>{
+
+e.preventDefault();
+
+uploadBox.style.background="#EEE8FF";
+
+});
+
+uploadBox.addEventListener("dragleave",()=>{
+
+uploadBox.style.background="#FCFBFF";
+
+});
+
+uploadBox.addEventListener("drop",(e)=>{
+
+e.preventDefault();
+
+uploadBox.style.background="#FCFBFF";
+
+const files=e.dataTransfer.files;
+
+if(files.length>0){
+
+fileInput.files=files;
+
+fileName.innerHTML="✅ "+files[0].name;
+
+fileName.style.color="#16A34A";
+
+}
+
+});
+
+</script>
+
+</body>
+
+</html>

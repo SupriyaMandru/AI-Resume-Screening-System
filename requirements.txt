@@ -1,0 +1,7 @@
+Flask
+pdfplumber
+pandas
+numpy
+scikit-learn
+nltk
+joblib

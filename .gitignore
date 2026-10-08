@@ -1,0 +1,15 @@
+# Uploaded resumes
+uploads/
+
+# Raw PDF dataset files
+dataset/data/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Jupyter checkpoints
+.ipynb_checkpoints/
+
+# VS Code settings
+.vscode/

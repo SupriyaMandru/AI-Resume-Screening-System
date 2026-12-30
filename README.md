@@ -2,7 +2,7 @@
 
 An AI-powered resume screening system that uses Natural Language Processing (NLP) and Machine Learning to analyze resumes, predict suitable job categories, identify skills, calculate a resume score, and provide career-oriented recommendations.
 
-## 📌 Project Overview
+##  Project Overview
 
 Recruiters often need to review a large number of resumes for different job roles. Manually screening resumes can be time-consuming and may make it difficult to consistently identify relevant skills and job categories.
 
@@ -10,7 +10,7 @@ This project provides a simple web-based AI Resume Screening System where a user
 
 The system also performs basic skill extraction and skill-gap analysis and provides a career recommendation based on the predicted category.
 
-## 🎯 Objectives
+##  Objectives
 
 - Automate basic resume screening.
 - Extract and preprocess text from PDF resumes.
@@ -21,7 +21,7 @@ The system also performs basic skill extraction and skill-gap analysis and provi
 - Provide career-oriented recommendations.
 - Provide a simple web interface using Flask.
 
-## 🚀 Key Features
+##  Key Features
 
 ### 1. Resume Upload
 Users can upload their resume in PDF format through the web application.
@@ -57,7 +57,7 @@ A basic resume score is calculated based on the percentage of required skills de
 ### 10. Career Recommendation
 The application provides a career-oriented recommendation based on the predicted job category.
 
-## 🧠 Technologies Used
+##  Technologies Used
 
 ### Programming Language
 - Python
@@ -88,7 +88,7 @@ The application provides a career-oriented recommendation based on the predicted
 - Git
 - GitHub
 
-## 🔄 Project Workflow
+##  Project Workflow
 
 ```text
 Resume PDF
@@ -116,7 +116,7 @@ Career Recommendation
 Result Display
 ```
 
-## 📁 Project Structure
+##  Project Structure
 
 ```text
 AI-Resume-Screening-System/
@@ -144,7 +144,7 @@ AI-Resume-Screening-System/
 └── requirements.txt
 ```
 
-## ⚙️ How to Run the Project
+##  How to Run the Project
 
 ### 1. Clone the repository
 
@@ -191,7 +191,7 @@ Open the following address in your browser:
 http://127.0.0.1:5000
 ```
 
-## 📊 Machine Learning Components
+##  Machine Learning Components
 
 The project uses:
 
@@ -203,7 +203,7 @@ The project uses:
 
 The trained model and TF-IDF vectorizer are stored in the `models` directory.
 
-## 📝 Output
+##  Output
 
 After uploading a resume, the application displays:
 
@@ -214,7 +214,7 @@ After uploading a resume, the application displays:
 - Suggested Skills to Learn
 - Career Recommendation
 
-## 🔮 Future Enhancements
+##  Future Enhancements
 
 Possible future improvements include:
 
@@ -227,7 +227,7 @@ Possible future improvements include:
 - Improving skill matching using semantic similarity.
 - Deploying the application as a cloud-based service.
 
-## 👩‍💻 Author
+##  Author
 
 **Supriya Mandru**
 
